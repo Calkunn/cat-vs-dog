@@ -28,7 +28,7 @@ Seluruh eksperimen dijalankan secara lokal (*on-premise*) menggunakan skrip Pyth
 - **LIGHT:** `Resize(128×128)` → `ToTensor` → `Normalize`
 - **HEAVY:** `RandomResizedCrop(128)` → `RandomHorizontalFlip` → `ColorJitter` → `GaussianBlur` → `ToTensor` → `Normalize`
 
-![Contoh Gambar Dataset Cats vs Dogs](results/figures/sample_dataset.png)
+![Contoh Gambar Dataset Cats vs Dogs](outputs/charts/sample_dataset.png)
 
 ## 3. Hasil Eksperimen A (Data Pipeline Tanpa Training)
 
@@ -50,9 +50,9 @@ Seluruh eksperimen dijalankan secara lokal (*on-premise*) menggunakan skrip Pyth
 | Multiprocessing | 2 | 23.63 | 3.09 | 342.8 | 24.6 | 2,209 | 1.94× |
 | Multiprocessing | 4 | 9.79 | 4.01 | 898.2 | 32.6 | 3,581 | 4.69× |
 
-![Waktu Pipeline Eksperimen A](results/figures/exp_a_time.png)
-![Speedup Pipeline Eksperimen A](results/figures/exp_a_speedup.png)
-![Penggunaan Memori RAM](results/figures/exp_a_memory.png)
+![Waktu Pipeline Eksperimen A](outputs/charts/exp_a_time.png)
+![Speedup Pipeline Eksperimen A](outputs/charts/exp_a_speedup.png)
+![Penggunaan Memori RAM](outputs/charts/exp_a_memory.png)
 
 ## 4. Hasil Eksperimen B (Training CNN End-to-End, 2 Epoch)
 
@@ -74,9 +74,9 @@ Seluruh eksperimen dijalankan secara lokal (*on-premise*) menggunakan skrip Pyth
 | Multiprocessing | 2 | 45.80 | 7.00 | 20.42 | 68.2 | 32.2 | 63.3 | 1.75× |
 | Multiprocessing | 4 | 44.50 | 14.79 | 14.75 | 45.8 | 43.4 | 61.2 | 1.80× |
 
-![Total Waktu Training](results/figures/exp_b_training_time.png)
-![Waktu Steady Epoch](results/figures/exp_b_steady_epoch.png)
-![Proporsi Data Wait](results/figures/exp_b_data_wait.png)
+![Total Waktu Training](outputs/charts/exp_b_training_time.png)
+![Waktu Steady Epoch](outputs/charts/exp_b_steady_epoch.png)
+![Proporsi Data Wait](outputs/charts/exp_b_data_wait.png)
 
 ## 5. Analisis & Kesimpulan
 
@@ -88,28 +88,14 @@ Seluruh eksperimen dijalankan secara lokal (*on-premise*) menggunakan skrip Pyth
    Pada Eksperimen B `LIGHT` (2 epoch), **Threading (4) paling cepat secara total (16,80 s)** dibanding Multiprocessing (4) (27,57 s) karena Windows `spawn` membutuhkan waktu startup **~13,75 s** di awal Epoch 1. Meski begitu, setelah worker siap (*steady state*), Multiprocessing (4) tetap tercepat (**6,78 s/epoch**, menurunkan *data wait* dari **73,2%** menjadi **3,1%** dan menaikkan utilisasi GPU hingga **85,9%**).
 4. **Rekomendasi praktis:** Gunakan **Multithreading** untuk training singkat dengan preprocessing ringan, dan gunakan **Multiprocessing** (dengan `persistent_workers=True`) untuk preprocessing berat (`HEAVY`) atau training multi-epoch agar biaya *spawn* terbayar.
 
-## 6. Struktur Proyek & Cara Menjalankan
+## 6. Cara Menjalankan
 
-```text
-cat-vs-dog/
-├── README.md
-├── .gitignore
-├── benchmark_cats_dogs.ipynb   # Notebook ringkasan eksperimen, tabel, dan grafik
-├── pipeline_utils.py           # Validasi dataset, loader, model CNN, & runner benchmark
-└── results/
-    ├── specs.json              # Spesifikasi perangkat uji
-    ├── exp_a_pipeline.csv      # Data mentah Eksperimen A
-    ├── exp_a_summary.csv       # Ringkasan Eksperimen A
-    ├── exp_b_training.csv      # Data mentah Eksperimen B
-    ├── exp_b_summary.csv       # Ringkasan Eksperimen B
-    └── figures/                # Grafik hasil pengujian (PNG)
-```
+Jalankan dari terminal Windows (PowerShell):
 
-Menjalankan ulang pengujian dari terminal Windows (PowerShell):
 ```powershell
 # 1. Validasi gambar JPEG & buat split train/test
-python pipeline_utils.py prepare --raw-dir "path\ke\PetImages"
+python src/pipeline_utils.py prepare --raw-dir "path\ke\PetImages"
 
 # 2. Jalankan benchmark Eksperimen A & B
-python -u pipeline_utils.py benchmark --mode quick
+python -u src/pipeline_utils.py benchmark --mode quick
 ```
