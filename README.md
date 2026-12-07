@@ -28,7 +28,7 @@ Seluruh eksperimen dijalankan secara lokal (*on-premise*) menggunakan skrip Pyth
 - **LIGHT:** `Resize(128×128)` → `ToTensor` → `Normalize`
 - **HEAVY:** `RandomResizedCrop(128)` → `RandomHorizontalFlip` → `ColorJitter` → `GaussianBlur` → `ToTensor` → `Normalize`
 
-![Contoh Gambar Dataset Cats vs Dogs](outputs/charts/sample_dataset.png)
+![Contoh Gambar Dataset Cats vs Dogs](results/charts/sample_dataset.png)
 
 ## 3. Hasil Eksperimen A (Data Pipeline Tanpa Training)
 
@@ -50,9 +50,9 @@ Seluruh eksperimen dijalankan secara lokal (*on-premise*) menggunakan skrip Pyth
 | Multiprocessing | 2 | 23.63 | 3.09 | 342.8 | 24.6 | 2,209 | 1.94× |
 | Multiprocessing | 4 | 9.79 | 4.01 | 898.2 | 32.6 | 3,581 | 4.69× |
 
-![Waktu Pipeline Eksperimen A](outputs/charts/exp_a_time.png)
-![Speedup Pipeline Eksperimen A](outputs/charts/exp_a_speedup.png)
-![Penggunaan Memori RAM](outputs/charts/exp_a_memory.png)
+![Waktu Pipeline Eksperimen A](results/charts/exp_a_time.png)
+![Speedup Pipeline Eksperimen A](results/charts/exp_a_speedup.png)
+![Penggunaan Memori RAM](results/charts/exp_a_memory.png)
 
 ## 4. Hasil Eksperimen B (Training CNN End-to-End, 2 Epoch)
 
@@ -74,9 +74,9 @@ Seluruh eksperimen dijalankan secara lokal (*on-premise*) menggunakan skrip Pyth
 | Multiprocessing | 2 | 45.80 | 7.00 | 20.42 | 68.2 | 32.2 | 63.3 | 1.75× |
 | Multiprocessing | 4 | 44.50 | 14.79 | 14.75 | 45.8 | 43.4 | 61.2 | 1.80× |
 
-![Total Waktu Training](outputs/charts/exp_b_training_time.png)
-![Waktu Steady Epoch](outputs/charts/exp_b_steady_epoch.png)
-![Proporsi Data Wait](outputs/charts/exp_b_data_wait.png)
+![Total Waktu Training](results/charts/exp_b_training_time.png)
+![Waktu Steady Epoch](results/charts/exp_b_steady_epoch.png)
+![Proporsi Data Wait](results/charts/exp_b_data_wait.png)
 
 ## 5. Analisis & Kesimpulan
 
