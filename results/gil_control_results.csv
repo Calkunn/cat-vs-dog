@@ -1,0 +1,11 @@
+task_type,method,workers,time_sec,speedup
+pure_python_gil_bound,Sequential,1,0.9691,1.0
+pure_python_gil_bound,Threading,2,0.8828,1.098
+pure_python_gil_bound,Multiprocessing,2,4.3926,0.221
+pure_python_gil_bound,Threading,4,0.4756,2.037
+pure_python_gil_bound,Multiprocessing,4,4.2961,0.226
+numpy_gil_released,Sequential,1,0.0352,1.0
+numpy_gil_released,Threading,2,0.0204,1.722
+numpy_gil_released,Multiprocessing,2,3.9619,0.009
+numpy_gil_released,Threading,4,0.0121,2.903
+numpy_gil_released,Multiprocessing,4,4.2761,0.008

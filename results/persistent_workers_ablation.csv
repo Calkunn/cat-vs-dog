@@ -1,0 +1,3 @@
+workers,persistent_workers,epoch1_first_batch_sec,epoch2_first_batch_sec,epoch1_total_sec,epoch2_total_sec,total_2epochs_sec
+4,False,12.5293,11.5489,13.555,12.5459,26.1009
+4,True,13.7752,0.1865,14.2924,0.7226,15.0149

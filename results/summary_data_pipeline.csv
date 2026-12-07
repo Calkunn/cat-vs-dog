@@ -1,0 +1,11 @@
+workload,method,workers,config_label,n,time_mean_sec,time_sd_sec,time_cv_percent,cold_start_mean_sec,samples_per_sec_mean,cpu_percent_mean,busy_cores_mean,rss_mb_peak_mean,ctx_switches_mean,gpu_util_mean,speedup,efficiency
+LIGHT,Sequential,0,Sequential (0),3,19.8441,6.5226,32.87,0.8416,442.37,15.76,2.522,853.17,12498.0,4.38,1.0,1.0
+LIGHT,Threading,2,Threading (2),3,11.1857,3.6523,32.65,0.416,783.85,19.65,3.144,932.55,51076.7,4.88,1.7741,0.887
+LIGHT,Threading,4,Threading (4),3,7.3092,2.3265,31.83,0.5252,1193.05,27.42,4.387,1064.07,186898.3,4.83,2.7149,0.6787
+LIGHT,Multiprocessing,2,Multiprocessing (2),3,9.0988,2.3957,26.33,7.3824,929.87,23.31,3.729,2189.44,10855.7,4.87,2.181,1.0905
+LIGHT,Multiprocessing,4,Multiprocessing (4),3,5.1796,1.5958,30.81,14.4178,1671.78,33.52,5.363,3546.3,13833.0,5.31,3.8312,0.9578
+HEAVY,Sequential,0,Sequential (0),3,45.8972,16.2617,35.43,0.9526,194.38,16.53,2.645,859.1,36118.3,5.31,1.0,1.0
+HEAVY,Threading,2,Threading (2),3,27.0136,9.4551,35.0,0.4716,320.89,21.08,3.373,943.98,421624.0,5.34,1.699,0.8495
+HEAVY,Threading,4,Threading (4),3,27.172,7.7762,28.62,0.9312,313.44,21.75,3.48,1093.12,1583107.7,3.91,1.6891,0.4223
+HEAVY,Multiprocessing,2,Multiprocessing (2),3,23.631,3.0918,13.08,7.4089,342.77,24.58,3.932,2209.41,25402.7,6.07,1.9422,0.9711
+HEAVY,Multiprocessing,4,Multiprocessing (4),3,9.7908,4.007,40.93,13.9111,898.22,32.61,5.218,3580.91,13869.7,2.0,4.6878,1.1719

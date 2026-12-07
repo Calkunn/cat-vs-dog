@@ -1,0 +1,7 @@
+step,mean_ms,sd_ms,share_percent,n_samples
+Disk Read + JPEG Decode,1.4333,0.4717,22.31,200
+RandomResizedCrop,1.0639,0.3364,16.56,200
+RandomHorizontalFlip,0.0817,0.0308,1.27,200
+ColorJitter,1.7275,0.3139,26.89,200
+GaussianBlur,1.6861,2.3088,26.25,200
+ToTensor + Normalize,0.4307,0.1134,6.71,200

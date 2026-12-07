@@ -1,0 +1,7 @@
+scenario,workload,best_config,time_sec,speedup
+A — pipeline steady state,LIGHT,"Multiprocessing, 4 worker",5.1796,3.8312
+A — pipeline steady state,HEAVY,"Multiprocessing, 4 worker",9.7908,4.6878
+B — total 2 epoch,LIGHT,"Threading, 4 worker",16.7991,3.2382
+B — per epoch steady state,LIGHT,"Multiprocessing, 4 worker",6.7757,4.0136
+B — total 2 epoch,HEAVY,"Multiprocessing, 4 worker",44.4988,1.7986
+B — per epoch steady state,HEAVY,"Multiprocessing, 4 worker",14.7484,2.6854
