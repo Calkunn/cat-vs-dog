@@ -10,7 +10,7 @@ Microsoft Cats vs Dogs / PyTorch / Standalone `.py` + Jupyter Notebook / Studi K
 
 Apakah menambah thread atau proses selalu membuat training lebih cepat? Proyek tugas Sistem Operasi ini menguji pertanyaan tersebut melalui pengukuran pipeline data (disk I/O, JPEG decode, resize, augmentasi) dan pelatihan CNN pada dataset **Microsoft Cats vs Dogs**. Fokusnya adalah hubungan antara paralelisme, overhead proses (`spawn` Windows), GIL, pemakaian RAM, dan waktu tunggu GPU.
 
-> **Temuan utama (Run `20261207-210611`, mode `QUICK`):** konfigurasi tercepat pada pipeline `HEAVY` adalah **Multiprocessing, 4 worker** dengan speedup **4.69×** terhadap Sequential. Jumlah worker terbaik sangat bergantung pada profil beban kerja (`LIGHT` vs `HEAVY`) serta durasi epoch training.
+> **Temuan utama (Run `20261207-211315`, mode `QUICK`):** konfigurasi tercepat pada pipeline `HEAVY` adalah **Multiprocessing, 4 worker** dengan speedup **4.69×** terhadap Sequential. Jumlah worker terbaik sangat bergantung pada profil beban kerja (`LIGHT` vs `HEAVY`) serta durasi epoch training.
 
 ![Perbandingan waktu pipeline LIGHT dan HEAVY untuk sequential, threading, dan multiprocessing](results/figures/chart1a_time_vs_workers_pipeline.png)
 

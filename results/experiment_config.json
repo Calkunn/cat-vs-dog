@@ -1,0 +1,82 @@
+{
+  "run_id": "20261207-211315",
+  "mode": "quick",
+  "seed": 42,
+  "image_size": 128,
+  "batch_size": 64,
+  "eval_batch_size": 128,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0005,
+  "model_width": 32,
+  "train_samples": 8000,
+  "test_samples": 2000,
+  "epochs": 2,
+  "thread_counts": [
+    2,
+    4
+  ],
+  "process_counts": [
+    2,
+    4
+  ],
+  "num_repeats": 3,
+  "train_num_repeats": 3,
+  "workloads": [
+    "LIGHT",
+    "HEAVY"
+  ],
+  "train_workloads": [
+    "LIGHT",
+    "HEAVY"
+  ],
+  "force_cpu": false,
+  "device": "auto",
+  "prefetch_factor": 2,
+  "persistent_workers": true,
+  "pin_memory_pipeline": false,
+  "pin_memory_train": true,
+  "timeout_sec": 180,
+  "drop_last": false,
+  "pipeline_torch_threads": 1,
+  "train_intraop_threads": 1,
+  "loader_warmup_batches": 8,
+  "monitor_interval_sec": 0.25,
+  "randomize_run_order": true,
+  "cooldown_sec": 1.0,
+  "cudnn_benchmark": true,
+  "deterministic": false,
+  "run_micro_experiments": true,
+  "run_pipeline_benchmark": true,
+  "run_training_benchmark": true,
+  "gil_control_workers": [
+    1,
+    2,
+    4
+  ],
+  "gil_control_tasks": 80,
+  "heavy_profile_samples": 200,
+  "analysis_thresholds": {
+    "low_gpu_util_percent": 50.0,
+    "high_gpu_util_percent": 70.0,
+    "high_data_wait_fraction": 0.3,
+    "high_cpu_percent": 85.0,
+    "saturated_core_fraction": 0.85,
+    "main_process_busy_cores": 0.85,
+    "startup_jump_sec": 0.5,
+    "memory_growth_factor": 1.2,
+    "ram_pressure_fraction": 0.9,
+    "ctx_switch_growth_factor": 1.2,
+    "diminishing_gain": 0.1,
+    "slowdown_tolerance": 0.05,
+    "dominant_wait_fraction": 0.5,
+    "cold_start_share": 0.2,
+    "gil_busy_core_fraction": 0.6,
+    "gil_control_pure_max": 1.2,
+    "gil_control_released_min": 1.5,
+    "gil_control_released_ratio": 1.3,
+    "poor_efficiency": 0.5,
+    "near_optimal_tolerance": 0.05,
+    "stable_cv_percent": 5.0,
+    "significance_alpha": 0.05
+  }
+}

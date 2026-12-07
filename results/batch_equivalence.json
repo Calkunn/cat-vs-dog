@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "batch_shape": [
+    16,
+    3,
+    128,
+    128
+  ],
+  "labels_match": true,
+  "threading_max_abs_diff": 0.0,
+  "multiprocessing_max_abs_diff": 0.0
+}
