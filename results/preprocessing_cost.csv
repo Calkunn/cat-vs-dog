@@ -1,3 +1,0 @@
-workload,mean_ms_per_sample,sd_ms_per_sample,est_single_thread_samples_per_sec,n_samples,relative_to_light
-LIGHT,2.5197,0.6986,396.87,200,1.0
-HEAVY,6.2765,2.4303,159.32,200,2.49
